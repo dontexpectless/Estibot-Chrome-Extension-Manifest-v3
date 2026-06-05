@@ -1,0 +1,346 @@
+<html style="height:500px;">
+  <head>
+      <link rel="stylesheet" href="css/estibot-style-sheet.css"/>
+      <link href="https://fonts.googleapis.com/css?family=Montserrat:400" rel="stylesheet">
+      <script src="scripts/jquery-3.2.1.min.js"></script>
+      <script src="scripts/misc.js"></script>
+      <script src="scripts/bootstrap.min.js"></script>
+      <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
+
+  </head>
+
+<style>
+
+/* Ujarak - ORANGE BUTTON ANIMATION */
+
+.button--ujarak {
+    -webkit-transition: border-color 0.4s, color 0.4s;
+    transition: border-color 0.4s, color 0.4s;
+}
+
+.button--ujarak::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .15);
+    z-index: -1;
+    opacity: 0;
+    -webkit-transform: scale3d(0.7, 1, 1);
+    transform: scale3d(0.7, 1, 1);
+    -webkit-transition: -webkit-transform 0.4s, opacity 0.4s;
+    transition: transform 0.4s, opacity 0.4s;
+    -webkit-transition-timing-function: cubic-bezier(0.2, 1, 0.3, 1);
+    transition-timing-function: cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.button--ujarak.button--round-s::before {
+    border-radius: 0px;
+}
+
+.button--ujarak.button--inverted::before {
+    background: rgba(0, 0, 0, .15);
+}
+
+.button--ujarak,
+.button--ujarak::before {
+    -webkit-transition-timing-function: cubic-bezier(0.2, 1, 0.3, 1);
+    transition-timing-function: cubic-bezier(0.2, 1, 0.3, 1);
+    color:#FFF;
+}
+
+.button--ujarak:hover {
+    color: #fff;
+    border-color: rgba(0, 0, 0, .15);
+}
+
+.button--ujarak.button--inverted:hover {
+    color: rgba(0, 0, 0, .15);
+    border-color: #fff;
+}
+
+.button--ujarak:hover::before {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+
+.orange-btn {
+    background: #2c3e50!important;
+    width: 270px;
+    border-radius: 0px;
+    letter-spacing: 0;
+    font-size: 1.2rem;
+    border-radius: 0;
+    padding: 15px 37px;
+    margin-right: 0;
+    font-family: 'Montserrat';
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 70px;
+    text-transform: capitalize;
+    -webkit-font-smoothing: inherit;
+    border: none!important;
+    border-radius: 3px;
+    overflow:hidden;
+}
+
+
+.orange-btn:hover, .orange-btn:visited, .orange-btn:active, .orange-btn:focus {
+    border: none!important;
+    background: #223140!important;
+    color: #FFF;
+     width: 270px;
+    border-radius: 0px;
+    letter-spacing: 0;
+    font-size: 1.2rem;
+    border-radius: 0;
+    padding: 15px 37px;
+    margin-right: 0;
+    font-family: 'Montserrat';
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 70px;
+    text-transform: capitalize;
+    -webkit-font-smoothing: inherit;
+    border: none!important;
+    border-radius: 3px;
+    overflow:hidden;
+}
+
+
+.button--ujarak:hover::before {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+.btn-mod.btn-border-w {
+    color: black!important;
+    border: 2px solid rgba(44, 62, 80, 0.12);
+    background: transparent;
+    padding: 15px 75px;
+    font-family: 'Montserrat';
+    font-weight: 400;
+    /* color: rgba(255, 255, 255, 0.7); */
+    font-size: 14px;
+    border-radius: 3px;
+    width:270px;
+}
+
+.btn-mod.btn-mod-defult.btn-border-w:hover, .btn-mod.btn-mod-defult.btn-border-w:focus {
+    color: #2c3e50!important;
+    border-color: rgba(44, 62, 80, 0.75);
+    background: #fff!important;
+}
+
+.btn-mod-defult:hover, .btn-mod-defult:focus, a.btn-mod-defult:hover, a.btn-mod-defult:focus {
+    color: rgba(255, 255, 255, 1) !important;
+    text-decoration: none;
+    outline: none;
+  }
+
+.btn-mod.btn-border-w {
+    color: rgba(45, 65, 84, 0.31)!important;
+    background: transparent;
+    margin-top: 10px;
+    margin-left: 1px;
+    padding-right: 72px;
+}
+
+div.version {
+      display: block;
+    position: fixed;
+    top: 11px;
+    left: 290px;
+    font-size: 11px;
+    color: #626262;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+div.version p {
+      margin-right: 0;
+    font-family: 'Montserrat';
+    font-weight: 400;
+    color: rgba(98, 98, 98, 0.38);
+    font-size: 10px;
+    /* min-width: 70px; */
+    text-transform: uppercase;
+}
+
+
+
+
+</style>
+
+  <!-- Begin Body -->
+  <body style="overflow:hidden; display:inherit;">
+    <div class="content-container">
+      <!-- Top navigation -->
+      <div class="row top-navigation">
+        <div class="version">
+            <p id="exten_version" style="height:0px;"></p>
+        </div>
+        <div class="col-lg-12">
+          <div class="pull-left"><img src="images/estibot.svg" height="20"></div>
+        </div>
+      </div>
+      <!-- Main middle area - notification/errors -->
+      <div class="row">
+        <div class="col-lg-12 sm-m-t-40">
+          <div class=""><img src="images/estibot-robot.svg" class="robot-top"></div>
+        </div>
+      </div>
+      <!-- Begin main page -->
+      <div id="main_page" style="text-align:center;">
+        <!-- <h2 style="white-space: nowrap; margin-top:20px;">Estibot Leadmailer</h2> -->
+        <div class="row">
+          <div class="bg-white">
+            <ul class="nav nav-tabs nav-tabs-simple" role="tablist" data-init-reponsive-tabs="collapse">
+              <!-- Figure out how to disable one of these if needed -->
+              <li class="active"><a data-toggle="tab" role="tab" id="action_tab_redirect" style="padding-left:42px;">Actions</a></li>
+              <li><a data-toggle="tab" role="tab" id="statistics_tab_redirect">Statistics</a></li>
+              <li><a hdata-toggle="tab" role="tab" id="authentication_tab_redirect">Settings</a></li>
+            </ul>
+            <div class="tab-content" style="">
+
+
+              <!-- Authentication tab -->
+              <div class="tab-pane active" id="authentication_tab">
+                <div class="row column-seperation">
+                  <div class="col-md-12">
+                    <div class="text-center">
+                      <p class="instruction m-t-10"> Please provide your API authentication key and click 'Save API key' to authenticate.</p>
+                      <div class="col-sm-12 authentication-key-width">
+                        <!-- name holds the content of the authentication key -->
+                        <textarea class="form-control" id="name" placeholder="Place authentication key here..."></textarea>
+                      </div>
+                      <button class="btn btn-con btn-sm s m-t-10" type="button" id="submit_key"><span class="bold">Save API Key</span></button>
+                      <!-- <button class="btn btn-default btn-sm m-t-10" id="cancel_key">Cancel</button> -->
+                      <button class="btn btn-default btn-sm m-t-10" id="help_key">Help</button>
+                     </div>
+                    </div>
+                    <!-- authentication_error displays error based on the authentication page. -->
+                    <p id="authentication_error" class="close_exit finished_sending_emails" style="display:none;"></p>
+                    <!-- help displays a simple helpful message that never changes. -->
+                    <p id="help" class="info_icon" style="display:none;">Please provide your API key which can be found in your account settings section, or by clicking <a id="open_url">here.</a></p>
+                  </div>
+                </div>
+
+                <!-- Action tab -->
+                <div class="tab-pane" id="action_tab" style="width:300px; margin:0px auto;display:block;margin-top:55px;">
+                  <div class="row">
+                    <!-- mail_all begins mailing everyone in the queue -->
+                    <button id="mail_all" class="btn btn-con btn-sm button--ujarak orange-btn">
+                        <!-- <i class="fa fa-spinner fa-pulse fa-spin fa-1x fa-fw"></i> -->
+                        <span class="sr-only">Loading...</span>
+                      Contact All Leads</button>
+                  </div>
+                  <!-- <div class="row">
+                        mail_session begins mailing based on the oldest session in the listing
+                        <button id="mail_session" class="btn btn-con btn-sm s m-t-20">Contact Leads in latest session</button>
+                  </div> -->
+                   <div class="row">
+                        <!-- clear_email clears out the email and session queues if the user desires so. -->
+                        <button id="clear_mail" class="btn btn-mod btn-mod-defult  btn-medium btn-round btn-glass-white btn-border-w mar-20">Clear Mail Queue</button>
+                  </div>
+                  <div class="row">
+                        <!-- Displays errors -->
+                        <p id="no_leads_in_queue" class="close_exit" style="display:none;"></p>
+                  </div>
+                  <div class="row">
+                        <!-- Displays non error messages -->
+                        <p id="latest_message" class="clatest_error_position" style="display:none;"></p>
+                        <!-- <p id="latest_message" class="clatest_error_position" style="display:none;"></p> -->
+                  </div>
+                </div>
+
+                <div class="tab-pane" id="log_tab">
+                  <div class="logger" style="display: block;
+    height: 295px;
+    background: #f0f0f0;
+    margin: 0 7px 0 15px;
+    padding: 10px 10px 10px 20px;
+    text-align: left;
+    font-size: 80%;
+    text-indent: -10px;
+    font-family: monospace;">
+                  </div>
+                </div>
+
+                <!-- Statistics Tab -->
+                <div class="tab-pane " id="statistics_tab">
+                  <div class="row">
+                  <div class="">
+                   <div class="text-center">
+                    <div class="" style="background:#FFF; border-bottom: 1px solid #f6f9fb;">
+                       <div class="left-content-description" style="padding: 5px 35px 5px 20px;">
+                        <div class="stats-description" style="width:185px; display: block; float:left; margin-left:3px;">
+                         <img src="images/mail.svg" class="icon-position-full-width"></img>
+                         <h4 class="text-title"> Emails in queue </h4>
+                        </div>
+                        <div class="email_number" >
+                          <!-- wait_total displays total emails in queue -->
+                         <h6 class="stat_numbers"><span id="wait_total">0</span></h6>
+                        </div>
+                       </div>
+                    </div>
+                    <div class="" style="background:#FFF; border-bottom: 1px solid #f6f9fb;">
+                       <div class="left-content-description" style="padding: 5px 35px 5px 20px;">
+                        <div class="stats-description" style="width:185px; display: block; float:left;">
+                         <img src="images/session.svg" class="icon-position-full-width" style="padding-left:15px!important;"></img>
+                         <h4 class="text-title"> Sessions in queue </h4>
+                        </div>
+                        <div class="email_number">
+                          <!-- sess_total displays total sessions in queue -->
+                         <h6 class="stat_numbers"><span id="sess_total">0</span></h6>
+                        </div>
+                       </div>
+                    </div>
+                    <div class="" style="background:#FFF;">
+                       <div class="left-content-description" style="">
+                        <div class="stats-description" style="width:220px; display: block; float:left;">
+                         <img src="images/sent.svg" class="icon-position-full-width"></img>
+                         <h4 class="text-title"> Emails sent the last 24 hours </h4>
+                        </div>
+                        <div class="email_number" >
+                          <!-- sent_today displays messages sent in the last 24 hours -->
+                         <h6 class="stat_numbers"><a href="https://estibot.com/lead.history"><span id="sent_today">0</span></a></h6>
+                        </div>
+                       </div>
+                    </div>
+                    <div class="row">
+                      <!-- clear_email clears out the email and session queues if the user desires so. -->
+                      <button id="log_tab_redirect" role="tab" data-toggle="tab" class="btn btn-mod btn-mod-defult  btn-medium btn-round btn-glass-white btn-border-w mar-20">Show Log</button>
+                    </div>
+                   </div>
+                   <div class="total-emails-sent-full-width" style="background: #1F89E4;position: relative;top: 40px;-webkit-font-smoothing: inherit;padding-top: 15px;height: 80px;">
+                    <div class="left-content-description" style="padding: 5px 35px 5px 20px;">
+                       <div class="stats-description" style="width:220px; display: block; float:left;">
+                        <img src="images/send-white.svg" style="display:block;float:left;padding:10px;"></img>
+                        <h4 class="text-title" style="-webkit-font-smoothing: inherit; font-family: 'Montserrat', sans-serif; font-size:13px;color: rgba(255,255,255,0.90);letter-spacing: 0;line-height: 20px;"> Total emails sent </h4>
+                       </div>
+                       <div class="email_number_total">
+                         <!-- sent_total displays total messages sent -->
+                        <h6 class="total_email_number" style="color:#FFF;text-align:right;float:right;"><span id="sent_total">0</span></h6>
+                       </div>
+                    </div>
+                   </div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+           </div>
+        </div>
+     </div>
+    </div>
+  </body>
+</html>
